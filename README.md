@@ -4,6 +4,10 @@ Browser extension ringan (Manifest V3) untuk menampilkan kode 2FA / TOTP langsun
 
 Seluruh perhitungan kode OTP dilakukan secara lokal menggunakan Web Crypto API (`HMAC-SHA1`) dan daftar akun disimpan di `chrome.storage.sync`, sehingga otomatis tersinkron ke profil Chrome yang sedang login.
 
+## Tampilan
+
+![Tampilan extension EASYAUTH](assets/preview.png)
+
 ## Fitur
 
 - **Perhitungan TOTP lokal**: Tidak membutuhkan server atau API eksternal.
@@ -16,10 +20,13 @@ Seluruh perhitungan kode OTP dilakukan secara lokal menggunakan Web Crypto API (
 
 ```text
 easyauth/
+├── assets/
+│   └── preview.png # Cuplikan tampilan extension
+├── DESIGN.md       # Panduan visual Neo-Brutalism
 ├── manifest.json   # Konfigurasi extension (Manifest V3)
 ├── background.js   # Service worker pendukung
 ├── popup.html      # Struktur UI popup extension
-├── popup.css       # Styling mode terang dan gelap
+├── popup.css       # Styling Neo-Brutalism
 ├── popup.js        # Logika TOTP, penyimpanan, dan interaksi UI
 └── README.md       # Dokumentasi
 ```

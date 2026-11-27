@@ -188,10 +188,19 @@ button:disabled {
   padding: 0 10px;
   border: var(--border-width) solid var(--border);
   border-radius: var(--radius-input);
-  background-color: var(--bg);
+  background-color: var(--surface);
   color: var(--text);
   font-size: 13px;
   font-weight: 500;
+  box-shadow: var(--shadow-btn);
+  transition: transform 80ms ease, box-shadow 80ms ease;
+}
+
+.field input:focus,
+.field input:focus-visible {
+  outline: none;
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--shadow);
 }
 
 .form-actions {
@@ -313,11 +322,16 @@ button:disabled {
   flex-shrink: 0;
   width: var(--btn-height);
   padding: 0;
+}
+
+.delete-btn,
+#cancelAddBtn {
   background-color: var(--accent-hover);
   color: var(--accent-ink);
 }
 
-.delete-btn:hover:not(:disabled) {
+.delete-btn:hover:not(:disabled),
+#cancelAddBtn:hover:not(:disabled) {
   background-color: var(--accent);
 }
 
