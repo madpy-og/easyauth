@@ -1,4 +1,3 @@
-const themeToggle = document.getElementById("themeToggle");
 const addToggle = document.getElementById("addToggle");
 const addPanel = document.getElementById("addPanel");
 const addForm = document.getElementById("addForm");
@@ -14,8 +13,7 @@ const otpListEl = document.getElementById("otpList");
 let countdownInterval = null;
 let currentItems = [];
 
-document.addEventListener("DOMContentLoaded", init);
-themeToggle.addEventListener("click", toggleTheme);
+document.addEventListener("DOMContentLoaded", loadOtpCodes);
 addToggle.addEventListener("click", () => setAddOpen(addPanel.hidden));
 cancelAddBtn.addEventListener("click", () => {
   setAddOpen(false);
@@ -29,31 +27,6 @@ document.addEventListener("keydown", (event) => {
     addToggle.focus();
   }
 });
-
-async function init() {
-  const { theme } = await chrome.storage.local.get(["theme"]);
-  applyTheme(theme === "dark" ? "dark" : "light");
-  loadOtpCodes();
-}
-
-function applyTheme(theme) {
-  if (theme === "dark") {
-    document.documentElement.setAttribute("data-theme", "dark");
-    themeToggle.setAttribute("aria-pressed", "true");
-    themeToggle.setAttribute("aria-label", "Ganti ke mode terang");
-  } else {
-    document.documentElement.removeAttribute("data-theme");
-    themeToggle.setAttribute("aria-pressed", "false");
-    themeToggle.setAttribute("aria-label", "Ganti ke mode gelap");
-  }
-}
-
-async function toggleTheme() {
-  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-  const nextTheme = isDark ? "light" : "dark";
-  applyTheme(nextTheme);
-  await chrome.storage.local.set({ theme: nextTheme });
-}
 
 function setAddOpen(open) {
   addPanel.hidden = !open;
@@ -158,7 +131,6 @@ function hideState() {
 
 async function loadOtpCodes() {
   clearInterval(countdownInterval);
-  showState("loading", "Menghitung kode OTP...");
 
   try {
     const { accounts = [] } = await chrome.storage.sync.get(["accounts"]);
@@ -201,6 +173,9 @@ function renderOtpList(items) {
     const li = document.createElement("li");
     li.className = "otp-card";
 
+    const topRow = document.createElement("div");
+    topRow.className = "otp-card-top";
+
     const meta = document.createElement("div");
     meta.className = "otp-meta";
 
@@ -216,14 +191,24 @@ function renderOtpList(items) {
       meta.appendChild(accountEl);
     }
 
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "delete-btn";
+    delBtn.setAttribute("aria-label", `Hapus akun ${item.issuer}`);
+    delBtn.title = `Hapus ${item.issuer}`;
+    delBtn.innerHTML = `<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>`;
+    delBtn.addEventListener("click", () => deleteAccount(item.id));
+
+    topRow.appendChild(meta);
+    topRow.appendChild(delBtn);
+
+    const bottomRow = document.createElement("div");
+    bottomRow.className = "otp-card-bottom";
+
     const timerEl = document.createElement("span");
     timerEl.className = "otp-timer";
     timerEl.dataset.index = String(index);
-    timerEl.textContent = `Sisa ${item.expiresIn} detik`;
-    meta.appendChild(timerEl);
-
-    const actions = document.createElement("div");
-    actions.className = "otp-actions";
+    timerEl.textContent = `Sisa ${item.expiresIn}s`;
 
     const copyBtn = document.createElement("button");
     copyBtn.type = "button";
@@ -234,9 +219,12 @@ function renderOtpList(items) {
     digitsEl.className = "otp-digits";
     digitsEl.textContent = formatOtpCode(item.code);
 
+    const copyIconSvg = `<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+    const checkIconSvg = `<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+
     const hintEl = document.createElement("span");
-    hintEl.className = "copy-hint";
-    hintEl.textContent = "Salin";
+    hintEl.className = "copy-icon";
+    hintEl.innerHTML = copyIconSvg;
 
     copyBtn.appendChild(digitsEl);
     copyBtn.appendChild(hintEl);
@@ -244,28 +232,20 @@ function renderOtpList(items) {
     copyBtn.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(item.code);
-        hintEl.textContent = "Tersalin";
+        hintEl.innerHTML = checkIconSvg;
         setTimeout(() => {
-          hintEl.textContent = "Salin";
+          hintEl.innerHTML = copyIconSvg;
         }, 1500);
       } catch {
         showState("error", "Gagal menyalin kode ke clipboard.");
       }
     });
 
-    const delBtn = document.createElement("button");
-    delBtn.type = "button";
-    delBtn.className = "delete-btn";
-    delBtn.setAttribute("aria-label", `Hapus akun ${item.issuer}`);
-    delBtn.title = `Hapus ${item.issuer}`;
-    delBtn.innerHTML = `<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>`;
-    delBtn.addEventListener("click", () => deleteAccount(item.id));
+    bottomRow.appendChild(timerEl);
+    bottomRow.appendChild(copyBtn);
 
-    actions.appendChild(copyBtn);
-    actions.appendChild(delBtn);
-
-    li.appendChild(meta);
-    li.appendChild(actions);
+    li.appendChild(topRow);
+    li.appendChild(bottomRow);
     otpListEl.appendChild(li);
   });
 
@@ -276,7 +256,7 @@ function renderOtpList(items) {
       item.expiresIn -= 1;
       const timerEl = otpListEl.querySelector(`.otp-timer[data-index="${index}"]`);
       if (timerEl) {
-        timerEl.textContent = `Sisa ${Math.max(item.expiresIn, 0)} detik`;
+        timerEl.textContent = `Sisa ${Math.max(item.expiresIn, 0)}s`;
       }
       if (item.expiresIn <= 0) {
         needsRefresh = true;

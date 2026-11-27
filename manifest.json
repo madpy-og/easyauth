@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Quick Authenticator",
+  "name": "EASYAUTH",
   "version": "1.1.0",
   "description": "Authenticator TOTP lokal di browser dengan sinkronisasi profil Chrome.",
   "permissions": [
@@ -11,6 +11,6 @@
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Quick Authenticator"
+    "default_title": "EASYAUTH"
   }
 }

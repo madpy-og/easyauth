@@ -11,7 +11,6 @@ Seluruh perhitungan kode OTP dilakukan secara lokal menggunakan Web Crypto API (
 - **Sinkronisasi profil Chrome**: Data akun tersimpan di `chrome.storage.sync`.
 - **Salin 1 klik**: Klik kartu kode untuk menyalin 6 digit OTP ke clipboard.
 - **Countdown otomatis**: Hitung mundur sisa waktu dan pembaruan kode otomatis tiap periode (30 detik).
-- **Mode terang & gelap**: Toggle tema yang tersimpan di `chrome.storage.local`.
 
 ## Struktur Project
 
