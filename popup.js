@@ -173,9 +173,6 @@ function renderOtpList(items) {
     const li = document.createElement("li");
     li.className = "otp-card";
 
-    const topRow = document.createElement("div");
-    topRow.className = "otp-card-top";
-
     const meta = document.createElement("div");
     meta.className = "otp-meta";
 
@@ -191,17 +188,6 @@ function renderOtpList(items) {
       meta.appendChild(accountEl);
     }
 
-    const delBtn = document.createElement("button");
-    delBtn.type = "button";
-    delBtn.className = "delete-btn";
-    delBtn.setAttribute("aria-label", `Hapus akun ${item.issuer}`);
-    delBtn.title = `Hapus ${item.issuer}`;
-    delBtn.innerHTML = `<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>`;
-    delBtn.addEventListener("click", () => deleteAccount(item.id));
-
-    topRow.appendChild(meta);
-    topRow.appendChild(delBtn);
-
     const bottomRow = document.createElement("div");
     bottomRow.className = "otp-card-bottom";
 
@@ -209,6 +195,9 @@ function renderOtpList(items) {
     timerEl.className = "otp-timer";
     timerEl.dataset.index = String(index);
     timerEl.textContent = `Sisa ${item.expiresIn}s`;
+
+    const actions = document.createElement("div");
+    actions.className = "otp-actions";
 
     const copyBtn = document.createElement("button");
     copyBtn.type = "button";
@@ -219,8 +208,8 @@ function renderOtpList(items) {
     digitsEl.className = "otp-digits";
     digitsEl.textContent = formatOtpCode(item.code);
 
-    const copyIconSvg = `<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
-    const checkIconSvg = `<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+    const copyIconSvg = `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+    const checkIconSvg = `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
 
     const hintEl = document.createElement("span");
     hintEl.className = "copy-icon";
@@ -241,10 +230,21 @@ function renderOtpList(items) {
       }
     });
 
-    bottomRow.appendChild(timerEl);
-    bottomRow.appendChild(copyBtn);
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "delete-btn";
+    delBtn.setAttribute("aria-label", `Hapus akun ${item.issuer}`);
+    delBtn.title = `Hapus ${item.issuer}`;
+    delBtn.innerHTML = `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>`;
+    delBtn.addEventListener("click", () => deleteAccount(item.id));
 
-    li.appendChild(topRow);
+    actions.appendChild(copyBtn);
+    actions.appendChild(delBtn);
+
+    bottomRow.appendChild(timerEl);
+    bottomRow.appendChild(actions);
+
+    li.appendChild(meta);
     li.appendChild(bottomRow);
     otpListEl.appendChild(li);
   });

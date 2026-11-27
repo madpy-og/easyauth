@@ -6,7 +6,8 @@
 - **Dial**: `ENERGY 2 / RHYTHM 2 / MOTION 1`
 
 ## Color Palette (dari referensi palet pengguna)
-- **Background**: `#D4FF00` (acid lime green)
+- **Outer Frame**: `#9D6BFF` (ungu bingkai popup)
+- **Inner Canvas**: `#D4FF00` (acid lime green dengan border `2px solid #23263A` dan shadow `3px 3px 0 #23263A`)
 - **Surface**: `#FDF8E1` (warm cream untuk kartu & panel)
 - **Ink, Border & Shadow**: `#23263A` (deep navy)
 - **Muted Ink**: `#474B66`

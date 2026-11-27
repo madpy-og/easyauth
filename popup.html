@@ -10,66 +10,72 @@
   <link rel="stylesheet" href="popup.css" />
 </head>
 <body>
-  <header class="topbar">
-    <h1>EASYAUTH</h1>
-    <div class="topbar-actions">
-      <button
-        id="addToggle"
-        type="button"
-        class="text-btn"
-        aria-expanded="false"
-        aria-controls="addPanel"
-      >
-        + Tambah Akun
-      </button>
-    </div>
-  </header>
+  <div class="app-frame">
+    <header class="topbar">
+      <h1>EASYAUTH</h1>
+      <div class="topbar-actions">
+        <button
+          id="addToggle"
+          type="button"
+          class="text-btn"
+          aria-expanded="false"
+          aria-controls="addPanel"
+        >
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14" />
+            <path d="M5 12h14" />
+          </svg>
+          <span>Tambah Akun</span>
+        </button>
+      </div>
+    </header>
 
-  <main>
-    <section id="addPanel" class="add-panel" hidden>
-      <form id="addForm" novalidate>
-        <div class="field">
-          <label for="secretInput">Secret Key atau link otpauth://</label>
-          <input
-            id="secretInput"
-            type="password"
-            placeholder="Contoh: JBSWY3DPEHPK3PXP atau otpauth://..."
-            autocomplete="off"
-            required
-          />
-        </div>
-        <div class="field">
-          <label for="issuerInput">Nama Layanan</label>
-          <input
-            id="issuerInput"
-            type="text"
-            placeholder="Contoh: GitHub, Google, Discord"
-            autocomplete="off"
-          />
-        </div>
-        <div class="field">
-          <label for="accountInput">Email / Username (opsional)</label>
-          <input
-            id="accountInput"
-            type="text"
-            placeholder="Contoh: nama@email.com"
-            autocomplete="off"
-          />
-        </div>
-        <div class="form-actions">
-          <button type="submit" class="primary-btn">Simpan Akun</button>
-          <button id="cancelAddBtn" type="button" class="text-btn">Tutup</button>
-        </div>
-      </form>
-    </section>
+    <main>
+      <section id="addPanel" class="add-panel" hidden>
+        <form id="addForm" novalidate>
+          <div class="field">
+            <label for="secretInput">Secret Key atau link otpauth://</label>
+            <input
+              id="secretInput"
+              type="password"
+              placeholder="Contoh: JBSWY3DPEHPK3PXP atau otpauth://..."
+              autocomplete="off"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="issuerInput">Nama Layanan</label>
+            <input
+              id="issuerInput"
+              type="text"
+              placeholder="Contoh: GitHub, Google, Discord"
+              autocomplete="off"
+            />
+          </div>
+          <div class="field">
+            <label for="accountInput">Email / Username (opsional)</label>
+            <input
+              id="accountInput"
+              type="text"
+              placeholder="Contoh: nama@email.com"
+              autocomplete="off"
+            />
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="primary-btn">Simpan Akun</button>
+            <button id="cancelAddBtn" type="button" class="text-btn">Tutup</button>
+          </div>
+        </form>
+      </section>
 
-    <div id="stateBox" class="state-box" role="status" aria-live="polite" hidden>
-      <p id="stateMessage" class="state-message"></p>
-      <button id="stateActionBtn" type="button" class="text-btn" hidden></button>
-    </div>
+      <div id="stateBox" class="state-box" role="status" aria-live="polite" hidden>
+        <p id="stateMessage" class="state-message"></p>
+        <button id="stateActionBtn" type="button" class="text-btn" hidden></button>
+      </div>
 
-    <ul id="otpList" class="otp-list" aria-label="Daftar kode OTP"></ul>
-  </main>
+      <ul id="otpList" class="otp-list" aria-label="Daftar kode OTP"></ul>
+    </main>
+  </div>
 
   <script src="popup.js"></script>
 </body>

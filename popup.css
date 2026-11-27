@@ -1,5 +1,6 @@
 :root {
   --font-sans: "Poppins", "Segoe UI", system-ui, sans-serif;
+  --frame-bg: #9D6BFF;
   --bg: #D4FF00;
   --surface: #FDF8E1;
   --border: #23263A;
@@ -17,6 +18,7 @@
   --radius-btn: 8px;
   --radius-input: 6px;
   --border-width: 2px;
+  --btn-height: 36px;
   --shadow-card: 3px 3px 0 var(--shadow);
   --shadow-btn: 2px 2px 0 var(--shadow);
 }
@@ -32,15 +34,23 @@
 }
 
 body {
-  width: 376px;
+  width: 392px;
   max-width: 100%;
   margin: 0;
-  padding: 16px;
-  background-color: var(--bg);
+  padding: 12px;
+  background-color: var(--frame-bg);
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 14px;
   line-height: 1.45;
+}
+
+.app-frame {
+  padding: 14px;
+  background-color: var(--bg);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
 }
 
 button,
@@ -84,6 +94,7 @@ button:disabled {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  height: var(--btn-height);
   border: var(--border-width) solid var(--border);
   border-radius: var(--radius-btn);
   font-weight: 700;
@@ -147,9 +158,10 @@ button:disabled {
 
 .text-btn,
 .primary-btn {
-  height: 36px;
-  padding: 0 14px;
+  gap: 6px;
+  padding: 0 12px;
   font-size: 13px;
+  white-space: nowrap;
 }
 
 .add-panel {
@@ -183,14 +195,10 @@ button:disabled {
 }
 
 .form-actions {
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 8px;
   margin-top: 4px;
-}
-
-.primary-btn {
-  flex: 1;
 }
 
 .state-box {
@@ -234,16 +242,8 @@ button:disabled {
   padding: 12px 14px;
 }
 
-.otp-card-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
-}
-
 .otp-meta {
   min-width: 0;
-  flex: 1;
 }
 
 .otp-issuer {
@@ -282,16 +282,22 @@ button:disabled {
   font-variant-numeric: tabular-nums;
 }
 
+.otp-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .copy-code-btn {
-  min-height: 36px;
   justify-content: space-between;
-  gap: 12px;
-  padding: 4px 12px;
+  gap: 10px;
+  padding: 0 12px;
 }
 
 .otp-digits {
   font-size: 18px;
   font-weight: 700;
+  line-height: 1;
   letter-spacing: 0.05em;
   font-variant-numeric: tabular-nums;
 }
@@ -305,8 +311,7 @@ button:disabled {
 
 .delete-btn {
   flex-shrink: 0;
-  width: 32px;
-  height: 32px;
+  width: var(--btn-height);
   padding: 0;
   background-color: var(--accent-hover);
   color: var(--accent-ink);
