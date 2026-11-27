@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick Authenticator</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Authenticator</h1>
+    <div class="topbar-actions">
+      <button
+        id="themeToggle"
+        type="button"
+        class="icon-btn"
+        aria-label="Ganti ke mode gelap"
+        aria-pressed="false"
+        title="Ganti tema"
+      >
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+      </button>
+      <button
+        id="addToggle"
+        type="button"
+        class="text-btn"
+        aria-expanded="false"
+        aria-controls="addPanel"
+      >
+        + Tambah Akun
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section id="addPanel" class="add-panel" hidden>
+      <form id="addForm" novalidate>
+        <div class="field">
+          <label for="secretInput">Secret Key atau link otpauth://</label>
+          <input
+            id="secretInput"
+            type="password"
+            placeholder="Contoh: JBSWY3DPEHPK3PXP atau otpauth://..."
+            autocomplete="off"
+            required
+          />
+        </div>
+        <div class="field">
+          <label for="issuerInput">Nama Layanan</label>
+          <input
+            id="issuerInput"
+            type="text"
+            placeholder="Contoh: GitHub, Google, Discord"
+            autocomplete="off"
+          />
+        </div>
+        <div class="field">
+          <label for="accountInput">Email / Username (opsional)</label>
+          <input
+            id="accountInput"
+            type="text"
+            placeholder="Contoh: nama@email.com"
+            autocomplete="off"
+          />
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="primary-btn">Simpan Akun</button>
+          <button id="cancelAddBtn" type="button" class="text-btn">Tutup</button>
+        </div>
+      </form>
+    </section>
+
+    <div id="stateBox" class="state-box" role="status" aria-live="polite" hidden>
+      <p id="stateMessage" class="state-message"></p>
+      <button id="stateActionBtn" type="button" class="text-btn" hidden></button>
+    </div>
+
+    <ul id="otpList" class="otp-list" aria-label="Daftar kode OTP"></ul>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
